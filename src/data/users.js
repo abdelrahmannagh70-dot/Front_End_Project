@@ -1,0 +1,18 @@
+export const users = [
+  {
+    id: 1,
+    name: 'Ahmed Hassan',
+    email: 'student@uni.edu',
+    password: '123456',
+    role: 'Student',
+    studentId: '2026001',
+  },
+  {
+    id: 2,
+    name: 'Sara Ali',
+    email: 'staff@uni.edu',
+    password: '123456',
+    role: 'Staff',
+    studentId: 'EMP-104',
+  },
+]
