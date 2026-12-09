@@ -12,7 +12,7 @@ import {
   Loader2,
   ShieldCheck,
 } from 'lucide-react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../hooks/useAuth'
 
 const platforms = [
   { name: 'SIS', text: 'Records, registration and grades', icon: Database, color: 'bg-sis' },

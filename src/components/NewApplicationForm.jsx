@@ -10,6 +10,7 @@ import {
 } from '../utils/admissions'
 
 const stepTitles = ['Personal info', 'Program', 'Review']
+const TODAY = new Date().toISOString().slice(0, 10)
 
 const baseInput = 'w-full rounded-lg border bg-white px-3 py-2.5 text-sm outline-none focus:ring-2'
 
@@ -141,7 +142,7 @@ export default function NewApplicationForm({ user, onSubmit, onCancel }) {
                 <input
                   id="birthDate"
                   type="date"
-                  max={new Date().toISOString().slice(0, 10)}
+                  max={TODAY}
                   value={form.birthDate}
                   onChange={(e) => update('birthDate', e.target.value)}
                   className={inputClass(errors.birthDate)}

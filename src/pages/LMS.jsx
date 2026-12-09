@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { BookOpen, ClipboardList, TrendingUp, CalendarClock } from 'lucide-react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../hooks/useAuth'
 import { getStudentData } from '../data/studentData'
 import { getPendingAssignments, formatDate } from '../utils/lms'
 import StatCard from '../components/StatCard'

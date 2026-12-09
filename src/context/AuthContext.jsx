@@ -1,7 +1,7 @@
-import { createContext, useContext, useState } from 'react'
+import { useState } from 'react'
 import { users } from '../data/users'
+import { AuthContext } from './authContext'
 
-const AuthContext = createContext(null)
 const STORAGE_KEY = 'uni-portal-session'
 
 function loadSession() {
@@ -46,8 +46,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   )
-}
-
-export function useAuth() {
-  return useContext(AuthContext)
 }

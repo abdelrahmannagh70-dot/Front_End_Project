@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Award, BookOpen, CalendarDays } from 'lucide-react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../hooks/useAuth'
 import { getStudentData } from '../data/studentData'
 import { calcGpa } from '../utils/gpa'
 import StatCard from '../components/StatCard'

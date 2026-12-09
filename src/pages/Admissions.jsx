@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { BadgeCheck, FileText, FileCheck, Plus, CheckCircle2 } from 'lucide-react'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../hooks/useAuth'
 import { getStudentData } from '../data/studentData'
 import StatCard from '../components/StatCard'
 import ApplicationCard from '../components/ApplicationCard'
