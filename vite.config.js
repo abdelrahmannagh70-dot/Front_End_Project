@@ -1,8 +1,8 @@
+
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig(({ command }) => ({
-  plugins: [react(), tailwindcss()],
-  base: process.env.VITE_BASE_PATH || (command === 'build' ? '/Front_End_Project/' : '/'),
-}))
+export default defineConfig({
+  plugins: [react()],
+  base: '/Front_End_Project/',
+})
