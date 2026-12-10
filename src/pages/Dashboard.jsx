@@ -15,7 +15,8 @@ import {
   GraduationCap,
 } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
-import { getStudentData } from '../data/studentData'
+import { useStudent } from '../context/StoreContext'
+import { calcGpa } from '../utils/gpa'
 import StatCard from '../components/StatCard'
 import GpaChart from '../components/GpaChart'
 import ActivityFeed from '../components/ActivityFeed'
@@ -49,7 +50,7 @@ const platforms = [
 
 export default function Dashboard() {
   const { user } = useAuth()
-  const data = getStudentData(user.studentId)
+  const { data } = useStudent()
   const firstName = user.name.split(' ')[0]
 
   if (!data) {
@@ -101,7 +102,10 @@ export default function Dashboard() {
     )
   }
 
-  const creditsPercent = Math.round((data.sis.creditsDone / data.sis.creditsTotal) * 100)
+  // Calculated from the merged transcript, so admin-posted grades show up here too.
+  const gpa = calcGpa(data.sis.transcript)
+  const creditsDone = data.sis.transcript.reduce((sum, c) => sum + c.credits, 0)
+  const creditsPercent = Math.round((creditsDone / data.sis.creditsTotal) * 100)
   const pendingAssignments = getPendingAssignments(data.lms.courses).sort((a, b) =>
     a.due.localeCompare(b.due)
   )
@@ -141,7 +145,7 @@ export default function Dashboard() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <GraduationCap className="h-3.5 w-3.5 text-indigo-300" />
-                  {data.sis.creditsDone} / {data.sis.creditsTotal} Credits ({creditsPercent}%)
+                  {creditsDone} / {data.sis.creditsTotal} Credits ({creditsPercent}%)
                 </span>
               </div>
             </div>
@@ -177,7 +181,7 @@ export default function Dashboard() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Cumulative GPA"
-          value={data.sis.gpa.toFixed(2)}
+          value={gpa.toFixed(2)}
           hint="Out of 4.00"
           platform="sis"
           icon={Award}
@@ -321,7 +325,7 @@ export default function Dashboard() {
             <div className="mb-2 flex justify-between text-sm">
               <span className="font-medium text-slate-700">Degree credits completed</span>
               <span className="text-slate-500">
-                {data.sis.creditsDone} / {data.sis.creditsTotal} ({creditsPercent}%)
+                {creditsDone} / {data.sis.creditsTotal} ({creditsPercent}%)
               </span>
             </div>
             <ProgressBar value={creditsPercent} color="bg-sis" />

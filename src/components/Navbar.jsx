@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
-import { getStudentData } from '../data/studentData'
+import { useStudent } from '../context/StoreContext'
 import { getPendingAssignments, formatDate } from '../utils/lms'
 import LogoutConfirmModal from './LogoutConfirmModal'
 
@@ -27,7 +27,7 @@ export default function Navbar({ onMenuClick }) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { user, logout } = useAuth()
-  const data = getStudentData(user?.studentId)
+  const { data } = useStudent()
 
   const [query, setQuery] = useState('')
   const [searchFocused, setSearchFocused] = useState(false)

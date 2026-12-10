@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom'
 import { BookOpen, ClipboardList, TrendingUp, CalendarClock } from 'lucide-react'
-import { useAuth } from '../hooks/useAuth'
-import { getStudentData } from '../data/studentData'
+import { useStudent } from '../context/StoreContext'
 import { getPendingAssignments, formatDate } from '../utils/lms'
 import StatCard from '../components/StatCard'
 import CourseCard from '../components/CourseCard'
 
 export default function LMS() {
-  const { user } = useAuth()
-  const data = getStudentData(user.studentId)
+  const { data } = useStudent()
 
   if (!data) {
     return (
