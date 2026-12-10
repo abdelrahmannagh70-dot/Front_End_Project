@@ -5,6 +5,7 @@ const badgeStyles = {
   Completed: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
   Submitted: 'bg-blue-50 text-blue-700 ring-blue-200',
   'In progress': 'bg-amber-50 text-amber-700 ring-amber-200',
+  Rejected: 'bg-red-50 text-red-700 ring-red-200',
 }
 
 export default function ApplicationCard({ application }) {
@@ -33,6 +34,12 @@ export default function ApplicationCard({ application }) {
       <p className="mt-4 text-sm text-slate-600">
         {completedCount(application)} of {STAGES.length} steps completed
       </p>
+
+      {application.rejected && (
+        <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200">
+          This application was not approved. Please contact the admissions office.
+        </p>
+      )}
 
       <div className="mt-5">
         <ApplicationTimeline application={application} />

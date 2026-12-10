@@ -15,4 +15,12 @@ export const users = [
     role: 'Staff',
     studentId: 'EMP-104',
   },
+  {
+    id: 3,
+    name: 'Admin User',
+    email: 'admin@uni.edu',
+    password: '123456',
+    role: 'Admin',
+    studentId: 'ADM-001',
+  },
 ]

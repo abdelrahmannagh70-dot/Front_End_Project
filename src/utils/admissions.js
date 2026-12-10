@@ -21,6 +21,7 @@ export function completedCount(application) {
 }
 
 export function getStatusLabel(application) {
+  if (application.rejected) return 'Rejected'
   const done = completedCount(application)
   if (done === STAGES.length) return 'Completed'
   if (done === 1) return 'Submitted'

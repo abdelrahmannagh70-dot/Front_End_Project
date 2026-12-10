@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { users } from '../data/users'
+import { getLoginUsers } from '../utils/adminStorage'
 import { AuthContext } from './authContext'
 
 const STORAGE_KEY = 'uni-portal-session'
@@ -19,7 +19,7 @@ export function AuthProvider({ children }) {
   function login(email, password) {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        const found = users.find(
+        const found = getLoginUsers().find(
           (u) => u.email === email.trim().toLowerCase() && u.password === password
         )
 
@@ -28,7 +28,12 @@ export function AuthProvider({ children }) {
           return
         }
 
-        const { password: _password, ...safeUser } = found
+        if (found.suspended) {
+          reject(new Error('This account is suspended. Please contact the administrator.'))
+          return
+        }
+
+        const { password: _password, suspended: _suspended, ...safeUser } = found
         localStorage.setItem(STORAGE_KEY, JSON.stringify(safeUser))
         setUser(safeUser)
         resolve(safeUser)

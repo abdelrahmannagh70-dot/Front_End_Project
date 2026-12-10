@@ -48,8 +48,8 @@ export default function Login() {
     }
   }
 
-  function fillDemo() {
-    setEmail('student@uni.edu')
+  function fillDemo(demoEmail = 'student@uni.edu') {
+    setEmail(demoEmail)
     setPassword('123456')
   }
 
@@ -165,15 +165,25 @@ export default function Login() {
           </form>
 
           <div className="mt-8 rounded-lg bg-white p-4 text-sm ring-1 ring-slate-200">
-            <p className="font-medium text-slate-900">Demo account</p>
-            <p className="mt-1 text-slate-600">student@uni.edu / 123456</p>
-            <button
-              type="button"
-              onClick={fillDemo}
-              className="mt-2 font-medium text-brand hover:underline"
-            >
-              Fill automatically
-            </button>
+            <p className="font-medium text-slate-900">Demo accounts</p>
+            <p className="mt-1 text-slate-600">Student: student@uni.edu / 123456</p>
+            <p className="text-slate-600">Admin: admin@uni.edu / 123456</p>
+            <div className="mt-2 flex gap-4">
+              <button
+                type="button"
+                onClick={() => fillDemo('student@uni.edu')}
+                className="font-medium text-brand hover:underline"
+              >
+                Fill student
+              </button>
+              <button
+                type="button"
+                onClick={() => fillDemo('admin@uni.edu')}
+                className="font-medium text-violet-600 hover:underline"
+              >
+                Fill admin
+              </button>
+            </div>
           </div>
         </div>
       </div>

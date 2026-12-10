@@ -3,16 +3,19 @@ import { Plus, Check, User, Clock, CheckCircle2 } from 'lucide-react'
 
 const MAX_CREDITS = 15
 
-export default function RegistrationTab({ courses }) {
-  const [selected, setSelected] = useState([])
-  const [confirmed, setConfirmed] = useState(false)
+export default function RegistrationTab({ courses, registered, onConfirm }) {
+  const [selected, setSelected] = useState(registered)
   const [message, setMessage] = useState('')
 
   const selectedCourses = courses.filter((c) => selected.includes(c.code))
   const totalCredits = selectedCourses.reduce((sum, c) => sum + c.credits, 0)
 
+  const isSaved =
+    selected.length > 0 &&
+    selected.length === registered.length &&
+    selected.every((code) => registered.includes(code))
+
   function toggle(course) {
-    setConfirmed(false)
     setMessage('')
 
     if (selected.includes(course.code)) {
@@ -34,7 +37,7 @@ export default function RegistrationTab({ courses }) {
       return
     }
     setMessage('')
-    setConfirmed(true)
+    onConfirm(selected)
   }
 
   return (
@@ -136,10 +139,10 @@ export default function RegistrationTab({ courses }) {
           </p>
         )}
 
-        {confirmed && (
+        {isSaved && (
           <p className="mt-4 flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 ring-1 ring-emerald-200">
             <CheckCircle2 className="h-4 w-4" />
-            Registration submitted
+            Registration saved
           </p>
         )}
 

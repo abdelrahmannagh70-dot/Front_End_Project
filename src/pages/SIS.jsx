@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { Award, BookOpen, CalendarDays } from 'lucide-react'
-import { useAuth } from '../hooks/useAuth'
-import { getStudentData } from '../data/studentData'
 import { calcGpa } from '../utils/gpa'
 import StatCard from '../components/StatCard'
 import Tabs from '../components/Tabs'
 import TranscriptTab from '../components/TranscriptTab'
 import RegistrationTab from '../components/RegistrationTab'
+import { useStudent } from '../context/StoreContext'
 
 const tabs = [
   { id: 'transcript', label: 'Transcript' },
@@ -14,8 +13,7 @@ const tabs = [
 ]
 
 export default function SIS() {
-  const { user } = useAuth()
-  const data = getStudentData(user.studentId)
+  const { data, actions } = useStudent()
   const [tab, setTab] = useState('transcript')
 
   if (!data) {
@@ -29,7 +27,7 @@ export default function SIS() {
     )
   }
 
-  const { transcript, availableCourses, creditsTotal } = data.sis
+  const { transcript, availableCourses, creditsTotal, registeredCourses } = data.sis
   const totalCredits = transcript.reduce((sum, c) => sum + c.credits, 0)
   const termsCount = new Set(transcript.map((c) => c.term)).size
 
@@ -74,7 +72,11 @@ export default function SIS() {
             <TranscriptTab transcript={transcript} />
           </div>
           <div className={tab === 'registration' ? '' : 'hidden'}>
-            <RegistrationTab courses={availableCourses} />
+            <RegistrationTab
+              courses={availableCourses}
+              registered={registeredCourses}
+              onConfirm={actions.confirmRegistration}
+            />
           </div>
         </div>
       </div>

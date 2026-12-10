@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BadgeCheck, FileText, FileCheck, Plus, CheckCircle2 } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
-import { getStudentData } from '../data/studentData'
+import { useStudent } from '../context/StoreContext'
 import StatCard from '../components/StatCard'
 import ApplicationCard from '../components/ApplicationCard'
 import DocumentList from '../components/DocumentList'
@@ -9,8 +9,7 @@ import NewApplicationForm from '../components/NewApplicationForm'
 
 export default function Admissions() {
   const { user } = useAuth()
-  const data = getStudentData(user.studentId)
-  const [newApps, setNewApps] = useState([])
+  const { data, actions } = useStudent()
   const [showForm, setShowForm] = useState(false)
   const [lastSubmitted, setLastSubmitted] = useState(null)
 
@@ -26,7 +25,6 @@ export default function Admissions() {
   }
 
   const { applications, documents } = data.admissions
-  const allApplications = [...newApps, ...applications]
   const verifiedDocs = documents.filter((d) => d.status === 'verified').length
 
   function startForm() {
@@ -35,7 +33,7 @@ export default function Admissions() {
   }
 
   function handleSubmit(application) {
-    setNewApps([application, ...newApps])
+    actions.addApplication(application)
     setLastSubmitted(application.id)
     setShowForm(false)
   }
@@ -59,7 +57,7 @@ export default function Admissions() {
         />
         <StatCard
           label="Applications"
-          value={allApplications.length}
+          value={applications.length}
           hint="Submitted to date"
           platform="admissions"
           icon={FileText}
@@ -96,7 +94,7 @@ export default function Admissions() {
               onCancel={() => setShowForm(false)}
             />
           ) : (
-            allApplications.map((app) => <ApplicationCard key={app.id} application={app} />)
+            applications.map((app) => <ApplicationCard key={app.id} application={app} />)
           )}
         </div>
 
