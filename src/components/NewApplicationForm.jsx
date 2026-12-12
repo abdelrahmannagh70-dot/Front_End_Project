@@ -12,13 +12,14 @@ import {
 const stepTitles = ['Personal info', 'Program', 'Review']
 const TODAY = new Date().toISOString().slice(0, 10)
 
-const baseInput = 'w-full rounded-lg border bg-white px-3 py-2.5 text-sm outline-none focus:ring-2'
+const baseInput =
+  'w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:ring-2 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400'
 
 function inputClass(error) {
   return `${baseInput} ${
     error
-      ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
-      : 'border-slate-300 focus:border-admissions focus:ring-admissions/20'
+      ? 'border-red-400 focus:border-red-500 focus:ring-red-200 dark:border-red-500/70 dark:focus:ring-red-500/20'
+      : 'border-slate-300 focus:border-admissions focus:ring-admissions/20 dark:border-slate-700'
   }`
 }
 
@@ -76,9 +77,9 @@ export default function NewApplicationForm({ user, onSubmit, onCancel }) {
   ]
 
   return (
-    <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-      <h3 className="text-lg font-semibold text-slate-900">New application</h3>
-      <p className="mb-6 text-sm text-slate-500">Apply for a postgraduate program.</p>
+    <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+      <h3 className="text-lg font-semibold text-slate-900 dark:text-white">New application</h3>
+      <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">Apply for a postgraduate program.</p>
 
       <ol className="mb-8 flex items-center gap-2">
         {stepTitles.map((title, i) => (
@@ -88,20 +89,20 @@ export default function NewApplicationForm({ user, onSubmit, onCancel }) {
                 i < step
                   ? 'bg-admissions text-white'
                   : i === step
-                    ? 'bg-white text-admissions ring-2 ring-admissions'
-                    : 'bg-slate-100 text-slate-400'
+                    ? 'bg-white text-admissions ring-2 ring-admissions dark:bg-slate-900 dark:text-amber-400'
+                    : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500'
               }`}
             >
               {i < step ? <Check className="h-4 w-4" /> : i + 1}
             </span>
             <span
               className={`hidden text-sm sm:block ${
-                i === step ? 'font-medium text-slate-900' : 'text-slate-500'
+                i === step ? 'font-medium text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400'
               }`}
             >
               {title}
             </span>
-            {i < stepTitles.length - 1 && <span className="h-px flex-1 bg-slate-200" />}
+            {i < stepTitles.length - 1 && <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />}
           </li>
         ))}
       </ol>
@@ -199,15 +200,15 @@ export default function NewApplicationForm({ user, onSubmit, onCancel }) {
             </div>
 
             <fieldset>
-              <legend className="mb-1.5 text-sm font-medium text-slate-700">Study mode</legend>
+              <legend className="mb-1.5 text-sm font-medium text-slate-700 dark:text-slate-300">Study mode</legend>
               <div className="flex gap-3">
                 {['Full-time', 'Part-time'].map((mode) => (
                   <label
                     key={mode}
                     className={`flex flex-1 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-sm ${
                       form.studyMode === mode
-                        ? 'border-admissions bg-amber-50 text-admissions'
-                        : 'border-slate-300 text-slate-700'
+                        ? 'border-admissions bg-amber-50 text-admissions dark:border-amber-500 dark:bg-amber-950/50 dark:text-amber-300'
+                        : 'border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <input
@@ -244,21 +245,21 @@ export default function NewApplicationForm({ user, onSubmit, onCancel }) {
 
         {step === 2 && (
           <div className="space-y-5">
-            <dl className="divide-y divide-slate-100 rounded-lg ring-1 ring-slate-200">
+            <dl className="divide-y divide-slate-100 rounded-lg ring-1 ring-slate-200 dark:divide-slate-800 dark:ring-slate-800">
               {summary.map(([name, value]) => (
                 <div key={name} className="flex justify-between gap-4 px-4 py-2.5 text-sm">
-                  <dt className="text-slate-500">{name}</dt>
-                  <dd className="text-right font-medium text-slate-900">{value}</dd>
+                  <dt className="text-slate-500 dark:text-slate-400">{name}</dt>
+                  <dd className="text-right font-medium text-slate-900 dark:text-white">{value}</dd>
                 </div>
               ))}
               <div className="px-4 py-3 text-sm">
-                <dt className="text-slate-500">Statement of purpose</dt>
-                <dd className="mt-1 whitespace-pre-line text-slate-900">{form.statement}</dd>
+                <dt className="text-slate-500 dark:text-slate-400">Statement of purpose</dt>
+                <dd className="mt-1 whitespace-pre-line text-slate-900 dark:text-slate-200">{form.statement}</dd>
               </div>
             </dl>
 
             <div>
-              <label className="flex items-start gap-2 text-sm text-slate-700">
+              <label className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
                 <input
                   type="checkbox"
                   checked={form.agree}
@@ -268,7 +269,7 @@ export default function NewApplicationForm({ user, onSubmit, onCancel }) {
                 I confirm that the information above is correct.
               </label>
               {errors.agree && (
-                <p role="alert" className="mt-1.5 text-xs text-red-600">
+                <p role="alert" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
                   {errors.agree}
                 </p>
               )}
@@ -276,11 +277,11 @@ export default function NewApplicationForm({ user, onSubmit, onCancel }) {
           </div>
         )}
 
-        <div className="mt-8 flex items-center justify-between border-t border-slate-100 pt-5">
+        <div className="mt-8 flex items-center justify-between border-t border-slate-100 pt-5 dark:border-slate-800">
           <button
             type="button"
             onClick={step === 0 ? onCancel : handleBack}
-            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
+            className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <ArrowLeft className="h-4 w-4" />
             {step === 0 ? 'Cancel' : 'Back'}

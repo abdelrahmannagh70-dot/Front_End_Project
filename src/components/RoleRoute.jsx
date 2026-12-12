@@ -7,7 +7,10 @@ export default function RoleRoute({ allow, deny, redirectTo = '/' }) {
   const blocked =
     (allow && !allow.includes(user.role)) || (deny && deny.includes(user.role))
 
-  if (blocked) return <Navigate to={redirectTo} replace />
+  if (blocked) {
+    const target = typeof redirectTo === 'function' ? redirectTo(user.role) : redirectTo
+    return <Navigate to={target} replace />
+  }
 
   return <Outlet />
 }

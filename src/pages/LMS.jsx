@@ -10,9 +10,9 @@ export default function LMS() {
 
   if (!data) {
     return (
-      <div className="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-slate-200">
-        <h2 className="text-2xl font-bold text-slate-900">Learning Management System</h2>
-        <p className="mt-2 text-slate-600">
+      <div className="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Learning Management System</h2>
+        <p className="mt-2 text-slate-600 dark:text-slate-400">
           No student record is linked to this account.
         </p>
       </div>
@@ -28,8 +28,8 @@ export default function LMS() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-slate-900">Learning Management System</h2>
-        <p className="mt-1 text-slate-600">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Learning Management System</h2>
+        <p className="mt-1 text-slate-600 dark:text-slate-400">
           Your courses, assignments and learning content.
         </p>
       </div>
@@ -60,7 +60,7 @@ export default function LMS() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <section className="lg:col-span-2">
-          <h3 className="mb-4 text-lg font-semibold text-slate-900">My courses</h3>
+          <h3 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">My courses</h3>
           <div className="grid gap-4 sm:grid-cols-2">
             {courses.map((course) => (
               <CourseCard key={course.id} course={course} />
@@ -68,25 +68,25 @@ export default function LMS() {
           </div>
         </section>
 
-        <aside className="h-fit rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-          <h3 className="text-lg font-semibold text-slate-900">Upcoming deadlines</h3>
-          <p className="mb-2 text-sm text-slate-500">Closest first</p>
+        <aside className="h-fit rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+          <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Upcoming deadlines</h3>
+          <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">Closest first</p>
 
           {pending.length === 0 ? (
-            <p className="py-6 text-center text-sm text-slate-500">
+            <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
               You are all caught up.
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
               {pending.map((a) => (
                 <li key={a.id}>
                   <Link
                     to={`/lms/${a.courseId}`}
                     className="block py-3 transition hover:opacity-70"
                   >
-                    <p className="text-sm font-medium text-slate-900">{a.title}</p>
-                    <p className="mt-0.5 text-xs text-slate-500">{a.courseName}</p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-amber-700">
+                    <p className="text-sm font-medium text-slate-900 dark:text-white">{a.title}</p>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{a.courseName}</p>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
                       <CalendarClock className="h-3.5 w-3.5" />
                       Due {formatDate(a.due)}
                     </p>

@@ -68,8 +68,8 @@ export default function AdminStudents() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">Students</h2>
-          <p className="mt-1 text-slate-600">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Students</h2>
+          <p className="mt-1 text-slate-600 dark:text-slate-400">
             Create, edit, suspend or remove student accounts. Changes apply to sign-in right away.
           </p>
         </div>
@@ -89,7 +89,7 @@ export default function AdminStudents() {
       {notice && (
         <div
           role="status"
-          className="rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800 ring-1 ring-emerald-200"
+          className="rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800 ring-1 ring-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800"
         >
           {notice}
         </div>
@@ -118,9 +118,9 @@ export default function AdminStudents() {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+          <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
             <tr>
               <th className="px-4 py-3 font-medium">Student</th>
               <th className="px-4 py-3 font-medium">ID</th>
@@ -130,34 +130,34 @@ export default function AdminStudents() {
               <th className="px-4 py-3 text-right font-medium">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {filtered.map((s) => {
               const registered = store[s.studentId]?.registeredCourses.length ?? 0
               const hasRecord = Boolean(studentData[s.studentId])
               const active = s.status === 'Active'
 
               return (
-                <tr key={s.id} className="hover:bg-slate-50">
+                <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
                   <td className="px-4 py-3">
-                    <p className="font-medium text-slate-900">{s.name}</p>
-                    <p className="text-xs text-slate-500">{s.email}</p>
+                    <p className="font-medium text-slate-900 dark:text-white">{s.name}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{s.email}</p>
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-500">{s.studentId}</td>
-                  <td className="px-4 py-3 text-slate-600">
+                  <td className="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">{s.studentId}</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
                     {s.program}
                     {!hasRecord && (
-                      <span className="mt-0.5 block text-xs text-amber-600">
+                      <span className="mt-0.5 block text-xs text-amber-600 dark:text-amber-400">
                         No academic record yet
                       </span>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-slate-600">{registered} courses</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{registered} courses</td>
                   <td className="px-4 py-3">
                     <span
                       className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${
                         active
-                          ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
-                          : 'bg-red-50 text-red-700 ring-red-200'
+                          ? 'bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-800'
+                          : 'bg-red-50 text-red-700 ring-red-200 dark:bg-red-950/60 dark:text-red-300 dark:ring-red-800'
                       }`}
                     >
                       {s.status}
@@ -189,7 +189,7 @@ export default function AdminStudents() {
                       <button
                         type="button"
                         onClick={() => setToDelete(s)}
-                        className={`${iconBtn} hover:bg-red-50 hover:text-red-600`}
+                        className={`${iconBtn} hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/50 dark:hover:text-red-400`}
                         aria-label={`Delete ${s.name}`}
                         title="Delete"
                       >
@@ -204,14 +204,14 @@ export default function AdminStudents() {
         </table>
 
         {filtered.length === 0 && (
-          <div className="px-4 py-12 text-center text-sm text-slate-500">
-            <Users className="mx-auto mb-2 h-8 w-8 text-slate-300" />
+          <div className="px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+            <Users className="mx-auto mb-2 h-8 w-8 text-slate-300 dark:text-slate-600" />
             No students match your filters.
           </div>
         )}
       </div>
 
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-slate-500 dark:text-slate-400">
         {filtered.length} of {students.length} students
       </p>
 

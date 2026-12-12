@@ -10,6 +10,13 @@
     />
     <meta name="theme-color" content="#4f46e5" />
     <title>University Portal — SIS, LMS &amp; Admissions</title>
+    <script>
+      try {
+        if (localStorage.getItem('uni-portal-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

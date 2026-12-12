@@ -18,24 +18,24 @@ export default function SIS() {
 
   if (!data) {
     return (
-      <div className="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-slate-200">
-        <h2 className="text-2xl font-bold text-slate-900">Student Information System</h2>
-        <p className="mt-2 text-slate-600">
+      <div className="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Student Information System</h2>
+        <p className="mt-2 text-slate-600 dark:text-slate-400">
           No student record is linked to this account.
         </p>
       </div>
     )
   }
 
-  const { transcript, availableCourses, creditsTotal, registeredCourses } = data.sis
+  const { transcript, availableCourses, creditsTotal, registeredCourses, waitlist } = data.sis
   const totalCredits = transcript.reduce((sum, c) => sum + c.credits, 0)
   const termsCount = new Set(transcript.map((c) => c.term)).size
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-slate-900">Student Information System</h2>
-        <p className="mt-1 text-slate-600">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Student Information System</h2>
+        <p className="mt-1 text-slate-600 dark:text-slate-400">
           Your academic record and course registration.
         </p>
       </div>
@@ -75,7 +75,11 @@ export default function SIS() {
             <RegistrationTab
               courses={availableCourses}
               registered={registeredCourses}
+              transcript={transcript}
+              waitlist={waitlist}
               onConfirm={actions.confirmRegistration}
+              onJoinWaitlist={actions.joinWaitlist}
+              onLeaveWaitlist={actions.leaveWaitlist}
             />
           </div>
         </div>

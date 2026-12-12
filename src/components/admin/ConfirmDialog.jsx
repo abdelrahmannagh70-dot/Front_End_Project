@@ -12,10 +12,10 @@ export default function ConfirmDialog({
   return (
     <Modal title={title} onClose={onCancel} width="max-w-md">
       <div className="flex gap-3">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-50 text-red-600 ring-1 ring-red-100">
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-50 text-red-600 ring-1 ring-red-100 dark:bg-red-950/50 dark:text-red-400 dark:ring-red-900/60">
           <AlertTriangle className="h-5 w-5" />
         </div>
-        <p className="text-sm text-slate-600">{message}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-300">{message}</p>
       </div>
 
       <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">

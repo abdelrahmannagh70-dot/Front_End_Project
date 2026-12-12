@@ -56,25 +56,25 @@ export default function Dashboard() {
   if (!data) {
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+        <div className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <div className="grid h-14 w-14 place-items-center rounded-2xl bg-brand text-xl font-bold text-white">
                 {user.name.charAt(0)}
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">Welcome, {firstName}</h2>
-                <p className="text-sm text-slate-500">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Welcome, {firstName}</h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   {user.role} · ID: {user.studentId} · {user.email}
                 </p>
               </div>
             </div>
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-brand">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-brand dark:bg-indigo-950/60 dark:text-indigo-300 dark:ring-1 dark:ring-inset dark:ring-indigo-800">
               <GraduationCap className="h-4 w-4" />
               {user.role} Account
             </span>
           </div>
-          <p className="mt-4 text-sm text-slate-600">
+          <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
             No student academic record is linked to this account. Use Quick Access below to explore available modules.
           </p>
         </div>
@@ -84,14 +84,14 @@ export default function Dashboard() {
             <Link
               key={p.name}
               to={p.to}
-              className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-lg"
+              className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-lg dark:bg-slate-900 dark:ring-slate-800"
             >
               <div className={`mb-4 inline-flex rounded-xl p-3 text-white ${p.color}`}>
                 <p.icon className="h-6 w-6" />
               </div>
-              <h4 className="text-xl font-semibold text-slate-900">{p.name}</h4>
-              <p className="mt-2 text-slate-600">{p.description}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand">
+              <h4 className="text-xl font-semibold text-slate-900 dark:text-white">{p.name}</h4>
+              <p className="mt-2 text-slate-600 dark:text-slate-400">{p.description}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand dark:text-indigo-400">
                 Open
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </span>
@@ -117,7 +117,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       {/* Student Profile Banner & Quick Actions */}
-      <section className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 p-6 text-white shadow-md sm:p-7">
+      <section className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 p-6 text-white shadow-md dark:ring-1 dark:ring-slate-800 sm:p-7">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
             <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-indigo-500/25 text-xl font-bold text-indigo-200 ring-1 ring-indigo-400/40">
@@ -218,14 +218,14 @@ export default function Dashboard() {
         <section className="lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">Active courses</h3>
-              <p className="text-sm text-slate-500">
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Active courses</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 Your enrolled courses and completion progress
               </p>
             </div>
             <Link
               to="/lms"
-              className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline dark:text-indigo-400"
             >
               View all
               <ArrowRight className="h-4 w-4" />
@@ -241,41 +241,41 @@ export default function Dashboard() {
 
         <aside className="space-y-6">
           {/* Upcoming Deadlines & Pending Assignments */}
-          <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/90">
+          <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/90 dark:bg-slate-900 dark:ring-slate-800">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-semibold text-slate-900">
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                   Upcoming deadlines
                 </h3>
-                <p className="text-xs text-slate-500">Pending assignments</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Pending assignments</p>
               </div>
-              <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">
+              <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:ring-amber-800">
                 {pendingAssignments.length} due
               </span>
             </div>
 
             {pendingAssignments.length === 0 ? (
-              <p className="py-8 text-center text-sm text-slate-500">
+              <p className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">
                 No pending assignments. Great job!
               </p>
             ) : (
-              <ul className="mt-3 divide-y divide-slate-100">
+              <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
                 {pendingAssignments.map((a) => (
                   <li key={a.id}>
                     <Link
                       to={`/lms/${a.courseId}`}
-                      className="group block py-3 transition hover:bg-slate-50/70"
+                      className="group block py-3 transition hover:bg-slate-50/70 dark:hover:bg-slate-800/50"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <p className="text-sm font-medium text-slate-900 group-hover:text-lms">
+                        <p className="text-sm font-medium text-slate-900 group-hover:text-lms dark:text-white dark:group-hover:text-emerald-400">
                           {a.title}
                         </p>
-                        <span className="shrink-0 text-xs font-medium text-slate-500">
+                        <span className="shrink-0 text-xs font-medium text-slate-500 dark:text-slate-400">
                           {a.points} pts
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs text-slate-500">{a.courseName}</p>
-                      <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-amber-700">
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{a.courseName}</p>
+                      <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
                         <CalendarClock className="h-3.5 w-3.5" />
                         Due {formatDate(a.due)}
                       </p>
@@ -287,12 +287,12 @@ export default function Dashboard() {
           </section>
 
           {/* Notifications Summary */}
-          <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/90">
+          <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/90 dark:bg-slate-900 dark:ring-slate-800">
             <div className="flex items-center gap-2">
-              <Bell className="h-4 w-4 text-brand" />
-              <h3 className="text-base font-semibold text-slate-900">Notifications</h3>
+              <Bell className="h-4 w-4 text-brand dark:text-indigo-400" />
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">Notifications</h3>
             </div>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               {pendingAssignments.length > 0
                 ? `You have ${pendingAssignments.length} pending assignment${
                     pendingAssignments.length > 1 ? 's' : ''
@@ -305,15 +305,15 @@ export default function Dashboard() {
 
       {/* GPA Trend & Recent Activity */}
       <div className="grid gap-6 lg:grid-cols-3">
-        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/90 lg:col-span-2">
+        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/90 dark:bg-slate-900 dark:ring-slate-800 lg:col-span-2">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">GPA by semester</h3>
-              <p className="mb-4 text-sm text-slate-500">Source: SIS Academic Record</p>
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">GPA by semester</h3>
+              <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">Source: SIS Academic Record</p>
             </div>
             <Link
               to="/sis"
-              className="text-xs font-semibold text-sis hover:underline"
+              className="text-xs font-semibold text-sis hover:underline dark:text-blue-400"
             >
               View transcript
             </Link>
@@ -323,8 +323,8 @@ export default function Dashboard() {
 
           <div className="mt-6">
             <div className="mb-2 flex justify-between text-sm">
-              <span className="font-medium text-slate-700">Degree credits completed</span>
-              <span className="text-slate-500">
+              <span className="font-medium text-slate-700 dark:text-slate-200">Degree credits completed</span>
+              <span className="text-slate-500 dark:text-slate-400">
                 {creditsDone} / {data.sis.creditsTotal} ({creditsPercent}%)
               </span>
             </div>
@@ -332,29 +332,29 @@ export default function Dashboard() {
           </div>
         </section>
 
-        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/90">
-          <h3 className="text-lg font-semibold text-slate-900">Recent activity</h3>
-          <p className="mb-2 text-sm text-slate-500">Across all platforms</p>
+        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/90 dark:bg-slate-900 dark:ring-slate-800">
+          <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Recent activity</h3>
+          <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">Across all platforms</p>
           <ActivityFeed items={data.activity} />
         </section>
       </div>
 
       {/* Platform Quick Access */}
       <section>
-        <h3 className="mb-4 text-lg font-semibold text-slate-900">Platform access</h3>
+        <h3 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Platform access</h3>
         <div className="grid gap-6 md:grid-cols-3">
           {platforms.map((p) => (
             <Link
               key={p.name}
               to={p.to}
-              className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/90 transition hover:-translate-y-1 hover:shadow-lg"
+              className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/90 transition hover:-translate-y-1 hover:shadow-lg dark:bg-slate-900 dark:ring-slate-800"
             >
               <div className={`mb-4 inline-flex rounded-xl p-3 text-white ${p.color}`}>
                 <p.icon className="h-6 w-6" />
               </div>
-              <h4 className="text-xl font-semibold text-slate-900">{p.name}</h4>
-              <p className="mt-2 text-sm text-slate-600">{p.description}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand">
+              <h4 className="text-xl font-semibold text-slate-900 dark:text-white">{p.name}</h4>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{p.description}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand dark:text-indigo-400">
                 Open {p.name}
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </span>

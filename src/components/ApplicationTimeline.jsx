@@ -11,8 +11,8 @@ export default function ApplicationTimeline({ application }) {
         const isCurrent = i === done
         const isLast = i === STAGES.length - 1
 
-        let circle = 'bg-slate-100 text-slate-400'
-        if (isCurrent) circle = 'bg-white text-admissions ring-2 ring-admissions'
+        let circle = 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500'
+        if (isCurrent) circle = 'bg-white text-admissions ring-2 ring-admissions dark:bg-slate-900 dark:text-amber-400'
         if (isDone) circle = 'bg-admissions text-white'
 
         let caption = 'Pending'
@@ -24,7 +24,7 @@ export default function ApplicationTimeline({ application }) {
             {!isLast && (
               <span
                 className={`absolute bottom-0 left-4 top-8 -ml-px w-0.5 ${
-                  isDone ? 'bg-admissions' : 'bg-slate-200'
+                  isDone ? 'bg-admissions' : 'bg-slate-200 dark:bg-slate-700'
                 }`}
               />
             )}
@@ -38,12 +38,12 @@ export default function ApplicationTimeline({ application }) {
             <div className="pt-1">
               <p
                 className={`text-sm font-medium ${
-                  isDone || isCurrent ? 'text-slate-900' : 'text-slate-400'
+                  isDone || isCurrent ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-500'
                 }`}
               >
                 {label}
               </p>
-              <p className="text-xs text-slate-500">{caption}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{caption}</p>
             </div>
           </li>
         )

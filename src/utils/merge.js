@@ -2,6 +2,7 @@ export const emptyChanges = {
   submittedAssignments: [],
   registeredCourses: [],
   newApplications: [],
+  waitlist: [],
   activity: [],
 }
 
@@ -17,24 +18,8 @@ export function timeAgo(iso) {
   return `${days} day${days === 1 ? '' : 's'} ago`
 }
 
-// Turns a catalog course (SIS) into a course card for the LMS.
-function toLmsCourse(course) {
-  return {
-    id: course.code.toLowerCase(),
-    code: course.code,
-    name: course.name,
-    instructor: course.instructor,
-    schedule: `${course.days} · ${course.time}`,
-    progress: 0,
-    assignments: [],
-    materials: [],
-  }
-}
-
 export function mergeStudent(base, changes, admin = {}) {
-  const catalog = admin.catalog ?? base.sis.availableCourses
-
-  const baseCourses = base.lms.courses.map((course) => ({
+  const courses = base.lms.courses.map((course) => ({
     ...course,
     assignments: course.assignments.map((a) =>
       changes.submittedAssignments.includes(a.id) && a.status === 'pending'
@@ -42,15 +27,6 @@ export function mergeStudent(base, changes, admin = {}) {
         : a
     ),
   }))
-
-  // Courses the student registered for (SIS) also appear in the LMS.
-  // If the admin removed a course from the catalog, it disappears here too.
-  const registeredCourses = changes.registeredCourses
-    .map((code) => catalog.find((c) => c.code === code))
-    .filter(Boolean)
-    .map(toLmsCourse)
-
-  const courses = [...baseCourses, ...registeredCourses]
 
   const newActivity = changes.activity.map((e) => ({
     ...e,
@@ -66,9 +42,10 @@ export function mergeStudent(base, changes, admin = {}) {
     ...base,
     sis: {
       ...base.sis,
-      availableCourses: catalog,
+      availableCourses: admin.catalog ?? base.sis.availableCourses,
       transcript: [...base.sis.transcript, ...(admin.grades ?? [])],
       registeredCourses: changes.registeredCourses,
+      waitlist: changes.waitlist ?? [],
     },
     lms: { ...base.lms, courses },
     admissions: {

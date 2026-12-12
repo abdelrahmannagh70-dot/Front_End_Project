@@ -15,6 +15,7 @@ import { useAuth } from '../hooks/useAuth'
 import { useStudent } from '../context/StoreContext'
 import { getPendingAssignments, formatDate } from '../utils/lms'
 import LogoutConfirmModal from './LogoutConfirmModal'
+import ThemeToggle from './ThemeToggle'
 
 const titles = {
   '/': 'Dashboard',
@@ -143,17 +144,17 @@ export default function Navbar({ onMenuClick }) {
 
   return (
     <>
-      <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-sm sm:gap-4 sm:px-6">
+      <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95 sm:gap-4 sm:px-6">
         <button
           type="button"
           onClick={onMenuClick}
-          className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 lg:hidden"
+          className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden"
           aria-label="Open menu"
         >
           <Menu className="h-6 w-6" />
         </button>
 
-        <h1 className="flex-1 truncate text-lg font-semibold text-slate-900">
+        <h1 className="flex-1 truncate text-lg font-semibold text-slate-900 dark:text-white">
           {title}
         </h1>
 
@@ -169,13 +170,13 @@ export default function Navbar({ onMenuClick }) {
             }}
             placeholder="Search courses, assignments..."
             aria-label="Search courses and assignments"
-            className="w-64 rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-8 text-sm text-slate-900 outline-none transition focus:w-72 focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+            className="w-64 rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-8 text-sm text-slate-900 outline-none transition focus:w-72 focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-800"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-600"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               aria-label="Clear search"
             >
               <X className="h-3.5 w-3.5" />
@@ -183,26 +184,26 @@ export default function Navbar({ onMenuClick }) {
           )}
 
           {searchFocused && query.trim().length > 0 && (
-            <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200">
+            <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
               {searchResults.length === 0 ? (
-                <p className="px-4 py-6 text-center text-sm text-slate-500">
+                <p className="px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400">
                   No results found for &ldquo;{query}&rdquo;
                 </p>
               ) : (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-slate-100 dark:divide-slate-800">
                   {searchResults.map((res) => (
                     <li key={res.id}>
                       <button
                         type="button"
                         onClick={() => handleSelectResult(res.to)}
-                        className="flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-slate-50"
+                        className="flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60"
                       >
-                        <res.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                        <res.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand dark:text-indigo-400" />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium text-slate-900">
+                          <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
                             {res.label}
                           </p>
-                          <p className="truncate text-xs text-slate-500">{res.meta}</p>
+                          <p className="truncate text-xs text-slate-500 dark:text-slate-400">{res.meta}</p>
                         </div>
                       </button>
                     </li>
@@ -213,11 +214,13 @@ export default function Navbar({ onMenuClick }) {
           )}
         </div>
 
+        <ThemeToggle />
+
         <div ref={notifRef} className="relative">
           <button
             type="button"
             onClick={() => setNotifOpen((prev) => !prev)}
-            className="relative rounded-xl p-2 text-slate-600 transition hover:bg-slate-100"
+            className="relative rounded-xl p-2 text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
             aria-label="Notifications"
             aria-expanded={notifOpen}
           >
@@ -231,11 +234,11 @@ export default function Navbar({ onMenuClick }) {
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200 sm:w-96">
-              <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+            <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800 sm:w-96">
+              <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">Notifications</h3>
-                  <p className="text-xs text-slate-500">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Notifications</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}
                   </p>
                 </div>
@@ -243,7 +246,7 @@ export default function Navbar({ onMenuClick }) {
                   <button
                     type="button"
                     onClick={handleMarkAllRead}
-                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand transition hover:bg-indigo-50"
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand transition hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-indigo-950/60"
                   >
                     <CheckCheck className="h-3.5 w-3.5" />
                     Mark read
@@ -252,11 +255,11 @@ export default function Navbar({ onMenuClick }) {
               </div>
 
               {notifications.length === 0 ? (
-                <p className="px-4 py-8 text-center text-sm text-slate-500">
+                <p className="px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
                   No notifications right now.
                 </p>
               ) : (
-                <ul className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
+                <ul className="max-h-80 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
                   {notifications.map((n) => {
                     const isUnread = !readIds.includes(n.id)
                     return (
@@ -268,18 +271,18 @@ export default function Navbar({ onMenuClick }) {
                             setNotifOpen(false)
                             navigate(n.to)
                           }}
-                          className={`flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-slate-50 ${
-                            isUnread ? 'bg-indigo-50/40' : ''
+                          className={`flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60 ${
+                            isUnread ? 'bg-indigo-50/40 dark:bg-indigo-950/40' : ''
                           }`}
                         >
                           <span
                             className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                              isUnread ? 'bg-brand' : 'bg-slate-300'
+                              isUnread ? 'bg-brand' : 'bg-slate-300 dark:bg-slate-600'
                             }`}
                           />
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium text-slate-900">{n.title}</p>
-                            <p className="mt-0.5 text-xs text-slate-500">{n.subtitle}</p>
+                            <p className="text-sm font-medium text-slate-900 dark:text-white">{n.title}</p>
+                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{n.subtitle}</p>
                           </div>
                         </button>
                       </li>
@@ -291,20 +294,20 @@ export default function Navbar({ onMenuClick }) {
           )}
         </div>
 
-        <div className="flex items-center gap-3 border-l border-slate-200 pl-3">
+        <div className="flex items-center gap-3 border-l border-slate-200 pl-3 dark:border-slate-700">
           <div className="grid h-9 w-9 place-items-center rounded-full bg-brand text-sm font-semibold text-white shadow-xs">
             {user.name.charAt(0)}
           </div>
           <div className="hidden text-sm sm:block">
-            <p className="font-medium leading-tight text-slate-900">{user.name}</p>
-            <p className="text-xs text-slate-500">ID: {user.studentId}</p>
+            <p className="font-medium leading-tight text-slate-900 dark:text-white">{user.name}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">ID: {user.studentId}</p>
           </div>
         </div>
 
         <button
           type="button"
           onClick={() => setLogoutModalOpen(true)}
-          className="rounded-xl p-2 text-slate-600 transition hover:bg-red-50 hover:text-red-600"
+          className="rounded-xl p-2 text-slate-600 transition hover:bg-red-50 hover:text-red-600 dark:text-slate-300 dark:hover:bg-red-950/50 dark:hover:text-red-400"
           aria-label="Sign out"
           title="Sign out"
         >

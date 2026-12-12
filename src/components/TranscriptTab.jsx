@@ -33,14 +33,14 @@ export default function TranscriptTab({ transcript }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by course name or code..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm outline-none focus:border-sis focus:ring-2 focus:ring-sis/20"
+            className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 outline-none focus:border-sis focus:ring-2 focus:ring-sis/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400"
           />
         </div>
 
         <select
           value={term}
           onChange={(e) => setTerm(e.target.value)}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-sis focus:ring-2 focus:ring-sis/20"
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-sis focus:ring-2 focus:ring-sis/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         >
           <option value="All">All terms</option>
           {terms.map((t) => (
@@ -51,9 +51,9 @@ export default function TranscriptTab({ transcript }) {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+          <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
             <tr>
               <th className="px-4 py-3 font-medium">Code</th>
               <th className="px-4 py-3 font-medium">Course</th>
@@ -62,13 +62,13 @@ export default function TranscriptTab({ transcript }) {
               <th className="px-4 py-3 font-medium">Grade</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {filtered.map((c) => (
-              <tr key={`${c.term}-${c.code}`} className="hover:bg-slate-50">
-                <td className="px-4 py-3 font-mono text-xs text-slate-500">{c.code}</td>
-                <td className="px-4 py-3 font-medium text-slate-900">{c.name}</td>
-                <td className="px-4 py-3 text-slate-600">{c.term}</td>
-                <td className="px-4 py-3 text-slate-600">{c.credits}</td>
+              <tr key={`${c.term}-${c.code}`} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                <td className="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">{c.code}</td>
+                <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">{c.name}</td>
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{c.term}</td>
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{c.credits}</td>
                 <td className="px-4 py-3">
                   <GradeBadge grade={c.grade} />
                 </td>
@@ -78,18 +78,18 @@ export default function TranscriptTab({ transcript }) {
         </table>
 
         {filtered.length === 0 && (
-          <p className="px-4 py-10 text-center text-sm text-slate-500">
+          <p className="px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400">
             No courses match your search.
           </p>
         )}
       </div>
 
       {filtered.length > 0 && (
-        <p className="text-sm text-slate-600">
-          Showing <span className="font-medium text-slate-900">{filtered.length}</span> courses ·{' '}
-          <span className="font-medium text-slate-900">{shownCredits}</span> credits · GPA of
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          Showing <span className="font-medium text-slate-900 dark:text-white">{filtered.length}</span> courses ·{' '}
+          <span className="font-medium text-slate-900 dark:text-white">{shownCredits}</span> credits · GPA of
           shown courses{' '}
-          <span className="font-medium text-slate-900">{shownGpa.toFixed(2)}</span>
+          <span className="font-medium text-slate-900 dark:text-white">{shownGpa.toFixed(2)}</span>
         </p>
       )}
     </div>

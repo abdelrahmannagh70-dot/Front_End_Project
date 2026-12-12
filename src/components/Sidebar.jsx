@@ -51,7 +51,7 @@ export default function Sidebar({ open, onClose }) {
   return (
     <aside
       aria-label="Primary navigation"
-      className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r border-slate-800 bg-slate-900 text-white transition-transform duration-200 ease-out lg:translate-x-0 ${
+      className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r border-slate-800 bg-slate-900 text-white transition-transform duration-200 ease-out dark:bg-slate-950 lg:translate-x-0 ${
         open ? 'translate-x-0' : '-translate-x-full'
       }`}
     >

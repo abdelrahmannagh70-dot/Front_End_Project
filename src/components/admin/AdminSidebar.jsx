@@ -7,6 +7,7 @@ import {
   Award,
   FileCheck2,
   History,
+  RefreshCw,
   X,
 } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
@@ -17,6 +18,7 @@ const links = [
   { to: '/admin/courses', label: 'Courses', sublabel: 'SIS · registration catalog', icon: BookMarked },
   { to: '/admin/grades', label: 'Grades', sublabel: 'SIS · transcripts', icon: Award },
   { to: '/admin/admissions', label: 'Admissions', sublabel: 'Review applications', icon: FileCheck2 },
+  { to: '/admin/integration', label: 'Integration Hub', sublabel: 'Sync jobs & errors', icon: RefreshCw },
   { to: '/admin/activity', label: 'Activity log', sublabel: 'Admin actions', icon: History },
 ]
 

@@ -39,8 +39,8 @@ export default function AdminCourses() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">Courses</h2>
-          <p className="mt-1 text-slate-600">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Courses</h2>
+          <p className="mt-1 text-slate-600 dark:text-slate-400">
             This catalog is what students see in SIS → Registration.
           </p>
         </div>
@@ -60,15 +60,15 @@ export default function AdminCourses() {
       {notice && (
         <div
           role="status"
-          className="rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800 ring-1 ring-emerald-200"
+          className="rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800 ring-1 ring-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800"
         >
           {notice}
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+      <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+          <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
             <tr>
               <th className="px-4 py-3 font-medium">Code</th>
               <th className="px-4 py-3 font-medium">Course</th>
@@ -80,26 +80,26 @@ export default function AdminCourses() {
               <th className="px-4 py-3 text-right font-medium">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {catalog.map((c) => (
-              <tr key={c.code} className="hover:bg-slate-50">
-                <td className="px-4 py-3 font-mono text-xs text-slate-500">{c.code}</td>
-                <td className="px-4 py-3 font-medium text-slate-900">{c.name}</td>
-                <td className="px-4 py-3 text-slate-600">{c.instructor}</td>
-                <td className="px-4 py-3 text-slate-600">
+              <tr key={c.code} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                <td className="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400">{c.code}</td>
+                <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">{c.name}</td>
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{c.instructor}</td>
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
                   {c.days} · {c.time}
                 </td>
-                <td className="px-4 py-3 text-slate-600">{c.credits}</td>
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{c.credits}</td>
                 <td className="px-4 py-3">
                   {c.seats === 0 ? (
-                    <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-200">
+                    <span className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-200 dark:bg-red-950/60 dark:text-red-300 dark:ring-red-800">
                       Full
                     </span>
                   ) : (
-                    <span className="text-slate-600">{c.seats}</span>
+                    <span className="text-slate-600 dark:text-slate-300">{c.seats}</span>
                   )}
                 </td>
-                <td className="px-4 py-3 text-slate-600">{registrations[c.code] ?? 0}</td>
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{registrations[c.code] ?? 0}</td>
                 <td className="px-4 py-3">
                   <div className="flex justify-end gap-1">
                     <button
@@ -117,7 +117,7 @@ export default function AdminCourses() {
                     <button
                       type="button"
                       onClick={() => setToDelete(c)}
-                      className={`${iconBtn} hover:bg-red-50 hover:text-red-600`}
+                      className={`${iconBtn} hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/50 dark:hover:text-red-400`}
                       aria-label={`Delete ${c.code}`}
                       title="Delete"
                     >
@@ -131,8 +131,8 @@ export default function AdminCourses() {
         </table>
 
         {catalog.length === 0 && (
-          <div className="px-4 py-12 text-center text-sm text-slate-500">
-            <BookMarked className="mx-auto mb-2 h-8 w-8 text-slate-300" />
+          <div className="px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+            <BookMarked className="mx-auto mb-2 h-8 w-8 text-slate-300 dark:text-slate-600" />
             The catalog is empty. Add a course so students can register.
           </div>
         )}

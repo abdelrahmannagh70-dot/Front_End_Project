@@ -15,9 +15,9 @@ export default function Admissions() {
 
   if (!data) {
     return (
-      <div className="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-slate-200">
-        <h2 className="text-2xl font-bold text-slate-900">Admissions</h2>
-        <p className="mt-2 text-slate-600">
+      <div className="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Admissions</h2>
+        <p className="mt-2 text-slate-600 dark:text-slate-400">
           No student record is linked to this account.
         </p>
       </div>
@@ -41,8 +41,8 @@ export default function Admissions() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-slate-900">Admissions</h2>
-        <p className="mt-1 text-slate-600">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Admissions</h2>
+        <p className="mt-1 text-slate-600 dark:text-slate-400">
           Track your applications and manage your documents.
         </p>
       </div>
@@ -76,7 +76,7 @@ export default function Admissions() {
           {lastSubmitted && (
             <div
               role="status"
-              className="flex items-start gap-3 rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800 ring-1 ring-emerald-200"
+              className="flex items-start gap-3 rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800 ring-1 ring-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800"
             >
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
               <p>
@@ -100,9 +100,9 @@ export default function Admissions() {
 
         <aside className="h-fit space-y-6">
           {!showForm && (
-            <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-              <h3 className="text-lg font-semibold text-slate-900">Apply for a program</h3>
-              <p className="mt-1 text-sm text-slate-600">
+            <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Apply for a program</h3>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 Start a new postgraduate application. It takes about 3 minutes.
               </p>
               <button
@@ -115,9 +115,9 @@ export default function Admissions() {
             </div>
           )}
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <h3 className="text-lg font-semibold text-slate-900">Required documents</h3>
-            <p className="mb-2 text-sm text-slate-500">Source: Admissions office</p>
+          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Required documents</h3>
+            <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">Source: Admissions office</p>
             <DocumentList documents={documents} />
           </div>
         </aside>

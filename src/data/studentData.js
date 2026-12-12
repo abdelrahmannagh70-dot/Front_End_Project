@@ -36,14 +36,14 @@ export const studentData = {
         { code: 'HUM201', name: 'Ethics in Computing', term: 'Spring 26', credits: 3, grade: 'A-' },
       ],
       availableCourses: [
-        { code: 'CS401', name: 'Machine Learning', credits: 3, instructor: 'Dr. Mona Fathy', days: 'Sun / Tue', time: '10:00', seats: 12 },
-        { code: 'CS402', name: 'Cloud Computing', credits: 3, instructor: 'Dr. Karim Adel', days: 'Mon / Wed', time: '12:00', seats: 8 },
-        { code: 'CS403', name: 'Computer Security', credits: 3, instructor: 'Dr. Hany Samir', days: 'Sun / Tue', time: '12:00', seats: 0 },
-        { code: 'CS404', name: 'Software Testing', credits: 3, instructor: 'Dr. Laila Nabil', days: 'Mon / Wed', time: '09:00', seats: 15 },
-        { code: 'CS405', name: 'Capstone Project I', credits: 4, instructor: 'Dr. Omar Rashed', days: 'Thu', time: '10:00', seats: 20 },
-        { code: 'CS406', name: 'Data Mining', credits: 3, instructor: 'Dr. Dina Mostafa', days: 'Sun / Tue', time: '14:00', seats: 5 },
-        { code: 'BUS401', name: 'Entrepreneurship', credits: 3, instructor: 'Dr. Tarek Younis', days: 'Mon / Wed', time: '14:00', seats: 25 },
-      ],
+  { code: 'CS401', name: 'Machine Learning', credits: 3, instructor: 'Dr. Mona Fathy', days: 'Sun / Tue', time: '10:00', seats: 12, prerequisites: ['MATH201', 'CS301'] },
+  { code: 'CS402', name: 'Cloud Computing', credits: 3, instructor: 'Dr. Karim Adel', days: 'Mon / Wed', time: '12:00', seats: 8, prerequisites: ['CS302'] },
+  { code: 'CS403', name: 'Computer Security', credits: 3, instructor: 'Dr. Hany Samir', days: 'Sun / Tue', time: '12:00', seats: 0, prerequisites: ['CS302'] },
+  { code: 'CS404', name: 'Software Testing', credits: 3, instructor: 'Dr. Laila Nabil', days: 'Mon / Wed', time: '09:00', seats: 15, prerequisites: ['CS312'] },
+  { code: 'CS405', name: 'Capstone Project I', credits: 4, instructor: 'Dr. Omar Rashed', days: 'Thu', time: '10:00', seats: 20, prerequisites: ['CS312', 'CS303'] },
+  { code: 'CS406', name: 'Data Mining', credits: 3, instructor: 'Dr. Dina Mostafa', days: 'Sun / Tue', time: '14:00', seats: 5, prerequisites: ['CS401', 'STAT201'] },
+  { code: 'BUS401', name: 'Entrepreneurship', credits: 3, instructor: 'Dr. Tarek Younis', days: 'Sun / Tue', time: '10:00', seats: 25, prerequisites: [] },
+],
     },
         lms: {
       courses: [

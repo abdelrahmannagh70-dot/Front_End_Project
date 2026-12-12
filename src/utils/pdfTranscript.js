@@ -1,0 +1,213 @@
+import { gradePoints } from './gpa.js'
+
+function safeAscii(value) {
+  return String(value ?? '')
+    .replace(/[^\x20-\x7E]/g, '-')
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)')
+}
+
+function truncate(value, maxLen) {
+  const str = String(value ?? '')
+  return str.length > maxLen ? `${str.slice(0, maxLen - 3)}...` : str
+}
+
+function drawText(cmds, font, size, x, y, text, color = '0.06 0.09 0.16') {
+  cmds.push(`BT ${color} rg /${font} ${size} Tf ${x} ${y} Td (${safeAscii(text)}) Tj ET`)
+}
+
+function drawLine(cmds, x1, y1, x2, y2, width = 0.6, color = '0.82 0.85 0.89') {
+  cmds.push(`${width} w ${color} RG ${x1} ${y1} m ${x2} ${y2} l S`)
+}
+
+function drawRect(cmds, x, y, w, h, fillColor) {
+  cmds.push(`${fillColor} rg ${x} ${y} ${w} ${h} re f`)
+}
+
+function buildPageStreams({
+  student,
+  program,
+  rows,
+  gpa,
+  totalCredits,
+  requiredCredits,
+  standing,
+  issuedBy,
+  issuedAt,
+}) {
+  const PAGE_W = 595
+  const PAGE_H = 842
+  const MARGIN = 44
+  const ROWS_FIRST_PAGE = 22
+  const ROWS_NEXT_PAGE = 30
+
+  const chunks = []
+  if (rows.length === 0) {
+    chunks.push([])
+  } else {
+    chunks.push(rows.slice(0, ROWS_FIRST_PAGE))
+    for (let i = ROWS_FIRST_PAGE; i < rows.length; i += ROWS_NEXT_PAGE) {
+      chunks.push(rows.slice(i, i + ROWS_NEXT_PAGE))
+    }
+  }
+
+  return chunks.map((chunk, pageIndex) => {
+    const cmds = []
+    const isFirst = pageIndex === 0
+    const isLast = pageIndex === chunks.length - 1
+
+    // Header banner
+    drawRect(cmds, 0, PAGE_H - 86, PAGE_W, 86, '0.06 0.09 0.16')
+    drawText(cmds, 'F2', 18, MARGIN, PAGE_H - 38, 'UNIVERSITY PORTAL', '1 1 1')
+    drawText(
+      cmds,
+      'F1',
+      10,
+      MARGIN,
+      PAGE_H - 56,
+      'OFFICIAL ACADEMIC TRANSCRIPT  |  STUDENT INFORMATION SYSTEM (SIS)',
+      '0.64 0.75 0.90'
+    )
+    drawText(
+      cmds,
+      'F1',
+      9,
+      PAGE_W - 140,
+      PAGE_H - 38,
+      `Page ${pageIndex + 1} of ${chunks.length}`,
+      '0.80 0.84 0.90'
+    )
+
+    let cursorY = PAGE_H - 114
+
+    if (isFirst) {
+      // Student info summary box
+      drawRect(cmds, MARGIN, cursorY - 72, PAGE_W - MARGIN * 2, 74, '0.97 0.98 0.99')
+      drawLine(cmds, MARGIN, cursorY + 2, PAGE_W - MARGIN, cursorY + 2, 0.8, '0.85 0.88 0.92')
+      drawLine(cmds, MARGIN, cursorY - 72, PAGE_W - MARGIN, cursorY - 72, 0.8, '0.85 0.88 0.92')
+
+      drawText(cmds, 'F2', 11, MARGIN + 12, cursorY - 18, `Student: ${student.name}`)
+      drawText(cmds, 'F1', 10, MARGIN + 12, cursorY - 36, `Student ID: ${student.studentId}`)
+      drawText(cmds, 'F1', 10, MARGIN + 12, cursorY - 54, `Program: ${truncate(program, 42)}`)
+
+      drawText(cmds, 'F2', 11, 345, cursorY - 18, `Cumulative GPA: ${gpa.toFixed(2)} / 4.00`, '0.02 0.59 0.41')
+      drawText(cmds, 'F1', 10, 345, cursorY - 36, `Credits: ${totalCredits} / ${requiredCredits}`)
+      drawText(cmds, 'F1', 10, 345, cursorY - 54, `Standing: ${standing}`)
+
+      cursorY -= 98
+    }
+
+    // Table header
+    drawRect(cmds, MARGIN, cursorY - 22, PAGE_W - MARGIN * 2, 22, '0.94 0.96 0.98')
+    drawText(cmds, 'F2', 8.5, MARGIN + 8, cursorY - 14, 'CODE', '0.39 0.45 0.55')
+    drawText(cmds, 'F2', 8.5, MARGIN + 68, cursorY - 14, 'COURSE TITLE', '0.39 0.45 0.55')
+    drawText(cmds, 'F2', 8.5, 330, cursorY - 14, 'TERM', '0.39 0.45 0.55')
+    drawText(cmds, 'F2', 8.5, 412, cursorY - 14, 'CR.', '0.39 0.45 0.55')
+    drawText(cmds, 'F2', 8.5, 456, cursorY - 14, 'GRADE', '0.39 0.45 0.55')
+    drawText(cmds, 'F2', 8.5, 506, cursorY - 14, 'PTS', '0.39 0.45 0.55')
+    cursorY -= 26
+
+    if (chunk.length === 0) {
+      drawText(cmds, 'F1', 10, MARGIN + 8, cursorY - 18, 'No recorded courses in this transcript yet.', '0.40 0.45 0.53')
+      cursorY -= 32
+    } else {
+      chunk.forEach((row) => {
+        const pts = gradePoints[row.grade]
+        const ptsText = typeof pts === 'number' ? pts.toFixed(1) : '-'
+        drawText(cmds, 'F3', 9, MARGIN + 8, cursorY - 13, row.code, '0.28 0.33 0.41')
+        drawText(cmds, 'F1', 9.5, MARGIN + 68, cursorY - 13, truncate(row.name, 42))
+        drawText(cmds, 'F1', 9, 330, cursorY - 13, truncate(row.term, 14), '0.28 0.33 0.41')
+        drawText(cmds, 'F1', 9, 416, cursorY - 13, String(row.credits), '0.28 0.33 0.41')
+        drawText(cmds, 'F2', 9.5, 462, cursorY - 13, row.grade)
+        drawText(cmds, 'F1', 9, 508, cursorY - 13, ptsText, '0.28 0.33 0.41')
+        drawLine(cmds, MARGIN, cursorY - 20, PAGE_W - MARGIN, cursorY - 20, 0.4, '0.92 0.94 0.96')
+        cursorY -= 21
+      })
+    }
+
+    if (isLast) {
+      const footerY = Math.max(cursorY - 24, 90)
+      drawLine(cmds, MARGIN, footerY + 14, PAGE_W - MARGIN, footerY + 14, 0.8, '0.80 0.84 0.89')
+      drawText(
+        cmds,
+        'F2',
+        10,
+        MARGIN,
+        footerY - 4,
+        `Summary: ${rows.length} Courses  |  ${totalCredits} Credits Earned  |  Cumulative GPA: ${gpa.toFixed(2)}`
+      )
+      drawText(
+        cmds,
+        'F1',
+        8.5,
+        MARGIN,
+        footerY - 24,
+        `Generated by ${issuedBy} on ${issuedAt}  |  Verified via University Portal SIS`,
+        '0.39 0.45 0.55'
+      )
+    }
+
+    return cmds.join('\n')
+  })
+}
+
+export function buildTranscriptPdfBlob(payload) {
+  const streams = buildPageStreams(payload)
+  const objects = []
+
+  // 1: Catalog, 2: Pages, 3: Helvetica, 4: Helvetica-Bold, 5: Courier
+  const pageObjNumbers = []
+  const firstPageObj = 6
+
+  streams.forEach((_, idx) => {
+    pageObjNumbers.push(firstPageObj + idx * 2)
+  })
+
+  objects[1] = '<< /Type /Catalog /Pages 2 0 R >>'
+  objects[2] = `<< /Type /Pages /Kids [${pageObjNumbers.map((n) => `${n} 0 R`).join(' ')}] /Count ${pageObjNumbers.length} >>`
+  objects[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'
+  objects[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'
+  objects[5] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>'
+
+  streams.forEach((stream, idx) => {
+    const pageObj = firstPageObj + idx * 2
+    const contentObj = pageObj + 1
+    objects[pageObj] =
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] ` +
+      `/Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ${contentObj} 0 R >>`
+    objects[contentObj] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`
+  })
+
+  let pdf = '%PDF-1.4\n'
+  const offsets = [0]
+
+  for (let i = 1; i < objects.length; i++) {
+    offsets[i] = pdf.length
+    pdf += `${i} 0 obj\n${objects[i]}\nendobj\n`
+  }
+
+  const xrefOffset = pdf.length
+  pdf += `xref\n0 ${objects.length}\n`
+  pdf += '0000000000 65535 f \n'
+  for (let i = 1; i < objects.length; i++) {
+    pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`
+  }
+
+  pdf += `trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`
+
+  const encoder = new TextEncoder()
+  return new Blob([encoder.encode(pdf)], { type: 'application/pdf' })
+}
+
+export function downloadTranscriptPdf(payload) {
+  const blob = buildTranscriptPdfBlob(payload)
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `Transcript_${payload.student.studentId}.pdf`
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}

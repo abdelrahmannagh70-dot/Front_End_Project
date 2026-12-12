@@ -14,6 +14,7 @@ export default function CourseForm({ course, courses, onSubmit, onCancel }) {
     days: course?.days ?? '',
     time: course?.time ?? '',
     seats: course?.seats ?? 20,
+    prerequisites: (course?.prerequisites ?? []).join(', '),
   })
 
   function update(field, value) {
@@ -35,6 +36,10 @@ export default function CourseForm({ course, courses, onSubmit, onCancel }) {
       days: form.days.trim(),
       time: form.time.trim(),
       seats: Number(form.seats),
+      prerequisites: form.prerequisites
+        .split(',')
+        .map((p) => p.trim().toUpperCase())
+        .filter(Boolean),
     })
   }
 
@@ -121,6 +126,21 @@ export default function CourseForm({ course, courses, onSubmit, onCancel }) {
           />
         </FormField>
       </div>
+
+      <FormField
+        label="Prerequisites"
+        htmlFor="c-prereq"
+        hint="Course codes separated by commas, like CS201, MATH201. Leave empty if none."
+      >
+        <input
+          id="c-prereq"
+          type="text"
+          value={form.prerequisites}
+          onChange={(e) => update('prerequisites', e.target.value)}
+          placeholder="CS201, MATH201"
+          className={adminInput()}
+        />
+      </FormField>
 
       <div className="flex flex-col-reverse gap-2.5 pt-2 sm:flex-row sm:justify-end">
         <button type="button" onClick={onCancel} className={ghostBtn}>

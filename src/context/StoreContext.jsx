@@ -17,7 +17,9 @@ function loadStore() {
 }
 
 function reducer(state, action) {
-  const current = state[action.studentId] ?? emptyChanges
+  // Spread emptyChanges first so records saved by an older version
+  // (without the newer fields, e.g. waitlist) never crash.
+  const current = { ...emptyChanges, ...state[action.studentId] }
   let next
 
   switch (action.type) {
@@ -49,6 +51,26 @@ function reducer(state, action) {
       next = {
         ...current,
         newApplications: [action.application, ...current.newApplications],
+        activity: [action.event, ...current.activity],
+      }
+      break
+    }
+
+    case 'JOIN_WAITLIST': {
+      if (current.waitlist.includes(action.code)) return state
+      next = {
+        ...current,
+        waitlist: [...current.waitlist, action.code],
+        activity: [action.event, ...current.activity],
+      }
+      break
+    }
+
+    case 'LEAVE_WAITLIST': {
+      if (!current.waitlist.includes(action.code)) return state
+      next = {
+        ...current,
+        waitlist: current.waitlist.filter((c) => c !== action.code),
         activity: [action.event, ...current.activity],
       }
       break
@@ -91,11 +113,11 @@ function makeEvent(platform, title) {
 export function useStudent() {
   const { user } = useAuth()
   const { state, dispatch } = useStore()
-  const { state: admin } = useAdmin()
+  const { state: admin, actions: adminActions } = useAdmin()
   const studentId = user.studentId
 
   const base = getStudentData(studentId)
-  const changes = state[studentId] ?? emptyChanges
+  const changes = { ...emptyChanges, ...state[studentId] }
   const data = base
     ? mergeStudent(base, changes, {
         catalog: admin.catalog,
@@ -116,11 +138,38 @@ export function useStudent() {
 
     confirmRegistration(codes) {
       const label = codes.length === 1 ? 'course' : 'courses'
+      const previous = changes.registeredCourses
+      const same =
+        codes.length === previous.length && codes.every((code) => previous.includes(code))
+
       dispatch({
         type: 'CONFIRM_REGISTRATION',
         studentId,
         codes,
         event: makeEvent('sis', `Registered for ${codes.length} ${label} for Spring 27`),
+      })
+
+      // SIS -> LMS: the new registration has to reach the course rosters.
+      if (!same) {
+        adminActions.runSync('roster', `${codes.join(', ')} · ${user.name}`)
+      }
+    },
+
+    joinWaitlist(course) {
+      dispatch({
+        type: 'JOIN_WAITLIST',
+        studentId,
+        code: course.code,
+        event: makeEvent('sis', `Joined the waitlist for ${course.code} — ${course.name}`),
+      })
+    },
+
+    leaveWaitlist(course) {
+      dispatch({
+        type: 'LEAVE_WAITLIST',
+        studentId,
+        code: course.code,
+        event: makeEvent('sis', `Left the waitlist for ${course.code}`),
       })
     },
 

@@ -23,8 +23,8 @@ export function buildSeed() {
 
   const firstRecord = Object.values(studentData)[0]
   const catalog = (firstRecord?.sis.availableCourses ?? []).map((c) => ({ ...c }))
+  return { students, catalog, appOverrides: {}, grades: [], syncJobs: [], log: [] }
 
-  return { students, catalog, appOverrides: {}, grades: [], log: [] }
 }
 
 export function loadAdminState() {
